@@ -1,0 +1,33 @@
+{
+  "generator-jhipster": {
+    "applicationType": "monolith",
+    "authenticationType": "jwt",
+    "baseName": "vlabAbastecimentosGateway",
+    "buildTool": "maven",
+    "cacheProvider": "no",
+    "clientFramework": "no",
+    "clientTestFrameworks": null,
+    "clientTheme": null,
+    "creationTimestamp": 1779153030033,
+    "databaseType": "sql",
+    "devDatabaseType": "postgresql",
+    "enableHibernateCache": null,
+    "enableTranslation": false,
+    "entities": [],
+    "feignClient": null,
+    "jhipsterVersion": "8.11.0",
+    "jwtSecretKey": "MjY3OTAwYTY5YTIwODQ3ZmUyMDU5MTRkMDIzY2E2MTRmZjM1NDY5MDZjYjk2Nzk1YTc4MjkxN2Q3N2IzNmU3MzE3ZjY0OGIyMGQxZjFhNTNmODIxZDM1ZTEzOGQyM2RiMjJkMGYxYjVmMWQyN2IzMzYyYTEyNjhjZjc2OTY1Yzc=",
+    "microfrontend": null,
+    "microfrontends": [],
+    "nativeLanguage": "pt-br",
+    "packageName": "com.vlab.abastecimentos",
+    "prodDatabaseType": "postgresql",
+    "reactive": false,
+    "serverPort": null,
+    "serviceDiscoveryType": null,
+    "skipClient": true,
+    "syncUserWithIdp": null,
+    "testFrameworks": [],
+    "withAdminUi": null
+  }
+}
