@@ -1,0 +1,4 @@
+﻿# Root Docker Compose entrypoint for the technical challenge.
+# It reuses the JHipster-generated Docker Compose file under src/main/docker.
+include:
+  - src/main/docker/app.yml
