@@ -6,6 +6,7 @@ import com.vlab.abastecimentos.repository.AbastecimentoRepository;
 import com.vlab.abastecimentos.service.dto.AbastecimentoDTO;
 import com.vlab.abastecimentos.service.mapper.AbastecimentoMapper;
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -98,6 +99,12 @@ public class AbastecimentoService {
             case ETANOL -> ETANOL_AVERAGE_PRICE;
             case DIESEL -> DIESEL_AVERAGE_PRICE;
         };
+    }
+
+    @Transactional(readOnly = true)
+    public List<AbastecimentoDTO> findHistoricoByCpfMotorista(String cpfMotorista) {
+        LOG.debug("Request to get Abastecimento history by cpfMotorista : {}", cpfMotorista);
+        return abastecimentoMapper.toDto(abastecimentoRepository.findByCpfMotoristaOrderByDataHoraDesc(cpfMotorista));
     }
 
     /**
