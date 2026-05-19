@@ -1,0 +1,20 @@
+﻿enum TipoCombustivel {
+  GASOLINA,
+  ETANOL,
+  DIESEL
+}
+
+entity Abastecimento {
+  idPosto Long required min(1)
+  dataHora Instant required
+  tipoCombustivel TipoCombustivel required
+  precoPorLitro BigDecimal required min(0.01)
+  volumeAbastecido BigDecimal required min(0.01)
+  cpfMotorista String required minlength(11) maxlength(14)
+  improperData Boolean required
+}
+
+dto Abastecimento with mapstruct
+service Abastecimento with serviceClass
+paginate Abastecimento with pagination
+filter Abastecimento
