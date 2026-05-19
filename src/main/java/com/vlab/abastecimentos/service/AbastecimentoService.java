@@ -1,9 +1,11 @@
 package com.vlab.abastecimentos.service;
 
 import com.vlab.abastecimentos.domain.Abastecimento;
+import com.vlab.abastecimentos.domain.enumeration.TipoCombustivel;
 import com.vlab.abastecimentos.repository.AbastecimentoRepository;
 import com.vlab.abastecimentos.service.dto.AbastecimentoDTO;
 import com.vlab.abastecimentos.service.mapper.AbastecimentoMapper;
+import java.math.BigDecimal;
 import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,6 +20,11 @@ import org.springframework.transaction.annotation.Transactional;
 public class AbastecimentoService {
 
     private static final Logger LOG = LoggerFactory.getLogger(AbastecimentoService.class);
+
+    private static final BigDecimal ANOMALY_THRESHOLD_MULTIPLIER = new BigDecimal("1.25");
+    private static final BigDecimal GASOLINA_AVERAGE_PRICE = new BigDecimal("6.00");
+    private static final BigDecimal ETANOL_AVERAGE_PRICE = new BigDecimal("4.20");
+    private static final BigDecimal DIESEL_AVERAGE_PRICE = new BigDecimal("6.50");
 
     private final AbastecimentoRepository abastecimentoRepository;
 
@@ -37,6 +44,7 @@ public class AbastecimentoService {
     public AbastecimentoDTO save(AbastecimentoDTO abastecimentoDTO) {
         LOG.debug("Request to save Abastecimento : {}", abastecimentoDTO);
         Abastecimento abastecimento = abastecimentoMapper.toEntity(abastecimentoDTO);
+        applyImproperDataRule(abastecimento);
         abastecimento = abastecimentoRepository.save(abastecimento);
         return abastecimentoMapper.toDto(abastecimento);
     }
@@ -50,6 +58,7 @@ public class AbastecimentoService {
     public AbastecimentoDTO update(AbastecimentoDTO abastecimentoDTO) {
         LOG.debug("Request to update Abastecimento : {}", abastecimentoDTO);
         Abastecimento abastecimento = abastecimentoMapper.toEntity(abastecimentoDTO);
+        applyImproperDataRule(abastecimento);
         abastecimento = abastecimentoRepository.save(abastecimento);
         return abastecimentoMapper.toDto(abastecimento);
     }
@@ -67,11 +76,28 @@ public class AbastecimentoService {
             .findById(abastecimentoDTO.getId())
             .map(existingAbastecimento -> {
                 abastecimentoMapper.partialUpdate(existingAbastecimento, abastecimentoDTO);
+                applyImproperDataRule(existingAbastecimento);
 
                 return existingAbastecimento;
             })
             .map(abastecimentoRepository::save)
             .map(abastecimentoMapper::toDto);
+    }
+
+    private void applyImproperDataRule(Abastecimento abastecimento) {
+        BigDecimal referenceAverage = getReferenceAverage(abastecimento.getTipoCombustivel());
+        BigDecimal anomalyThreshold = referenceAverage.multiply(ANOMALY_THRESHOLD_MULTIPLIER);
+
+        boolean improperData = abastecimento.getPrecoPorLitro().compareTo(anomalyThreshold) >= 0;
+        abastecimento.setImproperData(improperData);
+    }
+
+    private BigDecimal getReferenceAverage(TipoCombustivel tipoCombustivel) {
+        return switch (tipoCombustivel) {
+            case GASOLINA -> GASOLINA_AVERAGE_PRICE;
+            case ETANOL -> ETANOL_AVERAGE_PRICE;
+            case DIESEL -> DIESEL_AVERAGE_PRICE;
+        };
     }
 
     /**
