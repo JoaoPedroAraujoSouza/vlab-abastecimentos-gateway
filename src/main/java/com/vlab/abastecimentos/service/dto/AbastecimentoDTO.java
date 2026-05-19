@@ -6,6 +6,7 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Objects;
+import org.hibernate.validator.constraints.br.CPF;
 
 /**
  * A DTO for the {@link com.vlab.abastecimentos.domain.Abastecimento} entity.
@@ -20,24 +21,25 @@ public class AbastecimentoDTO implements Serializable {
     private Long idPosto;
 
     @NotNull
+    @PastOrPresent
     private Instant dataHora;
 
     @NotNull
     private TipoCombustivel tipoCombustivel;
 
     @NotNull
-    @DecimalMin(value = "0")
+    @Positive
     private BigDecimal precoPorLitro;
 
     @NotNull
-    @DecimalMin(value = "0")
+    @Positive
     private BigDecimal volumeAbastecido;
 
     @NotNull
+    @CPF
     @Size(min = 11, max = 14)
     private String cpfMotorista;
 
-    @NotNull
     private Boolean improperData;
 
     public Long getId() {
