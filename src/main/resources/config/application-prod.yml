@@ -20,6 +20,10 @@ logging:
     com.vlab.abastecimentos: INFO
 
 management:
+  endpoint:
+    health:
+      show-components: always
+      show-details: always
   prometheus:
     metrics:
       export:
